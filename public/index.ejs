@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Movie App</title>
+</head>
+<body>
+  <h1>Movies</h1>
+  <a href="/movies/new">+ Add Movie</a>
+  <br><br>
+
+  <% if (movies.length === 0) { %>
+    <p>No movies yet.</p>
+  <% } else { %>
+    <table border="1" cellpadding="8">
+      <tr>
+        <th>Title</th>
+        <th>Director</th>
+        <th>Genre</th>
+        <th>Year</th>
+        <th>Rating</th>
+        <th>Duration (min)</th>
+        <th>Language</th>
+        <th>Actions</th>
+      </tr>
+      <% movies.forEach(movie => { %>
+        <tr>
+          <td><%= movie.title %></td>
+          <td><%= movie.director %></td>
+          <td><%= movie.genre %></td>
+          <td><%= movie.releaseYear %></td>
+          <td><%= movie.rating %>/10</td>
+          <td><%= movie.duration %></td>
+          <td><%= movie.language %></td>
+          <td>
+            <a href="/movies/<%= movie._id %>/edit">Edit</a>
+            &nbsp;
+            <form method="POST" action="/movies/<%= movie._id %>?_method=DELETE" style="display:inline">
+              <button type="submit" onclick="return confirm('Delete this movie?')">Delete</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </table>
+  <% } %>
+</body>
+</html>

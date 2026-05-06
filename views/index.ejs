@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie App</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .movie { border: 1px solid #ccc; padding: 10px; margin: 10px 0; }
+        .add-btn { background: #007bff; color: white; padding: 10px; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <h1>Movie Collection</h1>
+    <a href="/movies/new" class="add-btn">Add New Movie</a>
+    
+    <% movies.forEach(movie => { %>
+        <div class="movie">
+            <h3><%= movie.title %> (<%= movie.releaseYear %>)</h3>
+            <p><strong>Director:</strong> <%= movie.director %></p>
+            <p><strong>Genre:</strong> <%= movie.genre || 'N/A' %></p>
+            <p><strong>Rating:</strong> <%= movie.rating %>/10</p>
+            <p><strong>Duration:</strong> <%= movie.duration %> minutes</p>
+            <p><strong>Language:</strong> <%= movie.language %></p>
+            <a href="/movies/<%= movie._id %>/edit">Edit</a>
+        </div>
+    <% }); %>
+</body>
+</html>

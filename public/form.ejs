@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title><%= movie ? 'Edit Movie' : 'Add Movie' %></title>
+</head>
+<body>
+  <h1><%= movie ? 'Edit Movie' : 'Add Movie' %></h1>
+  <a href="/">← Back</a>
+  <br><br>
+
+  <form method="POST" action="<%= movie ? '/movies/' + movie._id + '?_method=PUT' : '/movies' %>">
+    <label>Title:</label><br>
+    <input type="text" name="title" value="<%= movie ? movie.title : '' %>" required><br><br>
+
+    <label>Director:</label><br>
+    <input type="text" name="director" value="<%= movie ? movie.director : '' %>" required><br><br>
+
+    <label>Genre:</label><br>
+    <input type="text" name="genre" value="<%= movie ? movie.genre : '' %>"><br><br>
+
+    <label>Release Year:</label><br>
+    <input type="number" name="releaseYear" value="<%= movie ? movie.releaseYear : '' %>" required><br><br>
+
+    <label>Rating (0–10):</label><br>
+    <input type="number" name="rating" step="0.1" min="0" max="10" value="<%= movie ? movie.rating : '' %>" required><br><br>
+
+    <label>Duration (minutes):</label><br>
+    <input type="number" name="duration" value="<%= movie ? movie.duration : '' %>" required><br><br>
+
+    <label>Language:</label><br>
+    <input type="text" name="language" value="<%= movie ? movie.language : 'English' %>"><br><br>
+
+    <button type="submit"><%= movie ? 'Update' : 'Add Movie' %></button>
+  </form>
+</body>
+</html>
